@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="so">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Golis General Trading Company</title>
+<style>
+:root{--green:#087443;--dark:#12352a;--gold:#f2b84b;--bg:#f5f7f5;--muted:#68756e}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:#17231d}
+header{background:var(--dark);color:white;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.brand{font-size:21px;font-weight:800}.brand small{display:block;font-size:12px;color:#c9ddd2;font-weight:400;margin-top:4px}
+nav{display:flex;gap:8px;flex-wrap:wrap}button,.btn{border:0;border-radius:9px;padding:10px 14px;background:var(--green);color:white;font-weight:700;cursor:pointer}
+nav button{background:#ffffff1b}button.secondary{background:#e8efe9;color:var(--dark)}button.gold{background:var(--gold);color:#2a2518}
+.hero{padding:44px 5%;background:linear-gradient(115deg,#e3f1e8,#fff4dc);display:flex;justify-content:space-between;align-items:center;gap:25px;flex-wrap:wrap}
+.hero h1{font-size:clamp(28px,5vw,46px);margin:0 0 12px;color:var(--dark)}.hero p{color:#52645a;max-width:560px;line-height:1.6}
+.wrap{padding:28px 5%;max-width:1250px;margin:auto}.section-head{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+input,select,textarea{padding:11px;border:1px solid #d5ded7;border-radius:8px;font:inherit;width:100%;background:white}
+.search{max-width:330px}.categories{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.categories button{background:#e4eee7;color:var(--dark)}.categories button.active{background:var(--green);color:white}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px}
+.product{background:white;border:1px solid #e5ebe6;border-radius:14px;padding:15px;box-shadow:0 3px 12px #183b2410}
+.product .emoji{font-size:45px;background:#f2f6f2;border-radius:10px;text-align:center;padding:18px}.product h3{margin:12px 0 6px}.price{font-weight:800;color:var(--green);margin:8px 0}
+.product button{width:100%}.muted{color:var(--muted);font-size:13px}
+.panel{background:white;border:1px solid #e1e8e2;border-radius:14px;padding:18px;margin:18px 0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+label{display:block;font-size:13px;font-weight:700;margin:10px 0 5px}
+.hidden{display:none!important}.cartline,.orderline{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #edf1ed;align-items:center}
+footer{background:var(--dark);color:#dce9e1;padding:25px 5%;margin-top:40px}
+.notice{background:#fff5d9;border:1px solid #f1d58a;padding:12px;border-radius:9px;color:#604b17;font-size:13px;line-height:1.5}
+.admin-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+@media(max-width:600px){header{align-items:flex-start}.hero{padding-top:30px;padding-bottom:30px}.wrap{padding:22px 4%}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">GOLIS <span style="color:var(--gold)">GENERAL TRADING</span><small>Supermarket • Adeeg degdeg ah • Delivery bilaash ah</small></div>
+  <nav>
+    <button onclick="showSection('shop')">Dukaanka</button>
+    <button onclick="showSection('cart')">Cart (<span id="cartCount">0</span>)</button>
+    <button onclick="showSection('admin')">Admin</button>
+  </nav>
+</header>
+
+<section class="hero">
+ <div><h1>Ku soo dhowow Golis Store</h1><p>Ka hel raashinka, khudaarta, cabitaannada iyo agabka guriga hal meel. Dalabkaaga si fudud u diyaari.</p><button class="gold" onclick="showSection('shop')">Alaabta eeg</button></div>
+ <div style="font-size:82px" aria-label="Shopping basket">🛒</div>
+</section>
+
+<main class="wrap">
+<section id="shop">
+ <div class="section-head"><div><h2>Alaabta dukaanka</h2><p class="muted">Qiimaha iyo alaabta waxaad ka beddeli kartaa Admin-ka.</p></div><input class="search" id="search" placeholder="Raadi alaab..." oninput="renderProducts()"></div>
+ <div class="categories" id="categories"></div>
+ <div class="products" id="products"></div>
+</section>
+
+<section id="cart" class="hidden">
+ <h2>Cart-kaaga</h2><div class="panel" id="cartItems"></div>
+ <div class="panel"><h3>Macluumaadka dalabka</h3>
+  <div class="grid2"><div><label>Magacaaga</label><input id="customerName" placeholder="Magaca"></div><div><label>Telefoonka</label><input id="customerPhone" placeholder="Lambarka telefoonka"></div></div>
+  <label>Goobta laguu keenayo</label><textarea id="customerAddress" rows="2" placeholder="Xaafadda / cinwaanka"></textarea>
+  <label>Habka lacag-bixinta</label><select id="payment"><option>EVC Plus</option><option>Zaad</option><option>Cash on Delivery</option></select>
+  <p class="muted">Delivery: Bilaash</p><button onclick="placeOrder()">Gudbi dalabka</button>
+ </div>
+</section>
+
+<section id="admin" class="hidden">
+ <div class="admin-top"><div><h2>Admin Dashboard</h2><p class="muted">Maamul alaabta iyo dalabaadka.</p></div><button class="secondary" onclick="logoutAdmin()">Ka bax Admin</button></div>
+ <div id="adminLogin" class="panel" style="max-width:430px"><h3>Admin Login</h3><label>Username</label><input id="adminUser" value="saed"><label>Password</label><input id="adminPass" type="password" placeholder="Geli password-ka demo-ga"><p class="muted">Demo password: GolisDemo2026!</p><button onclick="loginAdmin()">Gal Dashboard</button></div>
+ <div id="adminArea" class="hidden">
+  <div class="notice">Tani waa demo HTML ah. Password-ka browser-ka ku jira ma aha ammaan dhab ah. Ka hor inta aan website-ka dadweynaha la gelin, ku xidh backend iyo login ammaan ah.</div>
+  <div class="panel"><h3>Ku dar / wax ka beddel alaab</h3><input type="hidden" id="editId">
+   <div class="grid2"><div><label>Magaca alaabta</label><input id="pName" placeholder="Tusaale: Bariis"></div><div><label>Qiimaha (USD)</label><input id="pPrice" type="number" min="0" step=".01" placeholder="10"></div><div><label>Qaybta</label><select id="pCategory"><option>Raashin</option><option>Khudaar & Miro</option><option>Hilib & Kalluun</option><option>Caano & Cabitaan</option><option>Nadiifin & Guri</option><option>Buskud & Macmacaan</option></select></div><div><label>Emoji / astaan</label><input id="pEmoji" placeholder="🍚" maxlength="4"></div></div>
+   <p style="margin-top:14px"><button onclick="saveProduct()">Kaydi alaabta</button> <button class="secondary" onclick="clearProductForm()">Nadiifi</button></p>
+  </div>
+  <div class="panel"><h3>Alaabta hadda jirta</h3><div id="adminProducts"></div></div>
+  <div class="panel"><h3>Dalabaadka la helay</h3><div id="orders"></div></div>
+  <div class="panel"><h3>Ogeysiisyada Gmail</h3><p>Email-ka loogu talagalay ogeysiisyada: <b>golisstore9@gmail.com</b></p><p class="muted">HTML-kan kaligiis email ma diri karo. Gmail ogeysiis dhab ah wuxuu u baahan yahay backend/email service iyo oggolaanshaha Google.</p></div>
+ </div>
+</section>
+</main>
+<footer><b>Golis General Trading Company</b><p>Gmail: golisstore9@gmail.com</p><p class="muted">Tusaale website HTML ah — dalabyada demo-ga waxay ku kaydsamaan browser-kan.</p></footer>
+
+<script>
+const defaults=[
+ {id:1,name:"Bariis",price:12,category:"Raashin",emoji:"🍚"},
+ {id:2,name:"Sonkor",price:8,category:"Raashin",emoji:"🧂"},
+ {id:3,name:"Moos",price:2,category:"Khudaar & Miro",emoji:"🍌"},
+ {id:4,name:"Tufaax",price:3,category:"Khudaar & Miro",emoji:"🍎"},
+ {id:5,name:"Caano",price:2,category:"Caano & Cabitaan",emoji:"🥛"},
+ {id:6,name:"Biyo",price:1,category:"Caano & Cabitaan",emoji:"💧"},
+ {id:7,name:"Kalluun",price:7,category:"Hilib & Kalluun",emoji:"🐟"},
+ {id:8,name:"Saabuun",price:2,category:"Nadiifin & Guri",emoji:"🧼"},
+ {id:9,name:"Buskud",price:1.5,category:"Buskud & Macmacaan",emoji:"🍪"}
+];
+let products=JSON.parse(localStorage.getItem("golis_products")||"null")||defaults;
+let cart=JSON.parse(localStorage.getItem("golis_cart")||"{}");
+let orders=JSON.parse(localStorage.getItem("golis_orders")||"[]");
+let activeCategory="Dhammaan";
+function persist(){localStorage.setItem("golis_products",JSON.stringify(products));localStorage.setItem("golis_cart",JSON.stringify(cart));localStorage.setItem("golis_orders",JSON.stringify(orders));}
+function showSection(id){["shop","cart","admin"].forEach(x=>document.getElementById(x).classList.toggle("hidden",x!==id));if(id==="cart")renderCart();if(id==="admin")renderAdmin();}
+function renderCategories(){let cats=["Dhammaan",...new Set(products.map(p=>p.category))];document.getElementById("categories").innerHTML=cats.map(c=>`<button class="${activeCategory===c?'active':''}" onclick="activeCategory=${JSON.stringify(c)};renderCategories();renderProducts()">${c}</button>`).join("");}
+function renderProducts(){renderCategories();let q=document.getElementById("search").value.toLowerCase();let list=products.filter(p=>(activeCategory==="Dhammaan"||p.category===activeCategory)&&p.name.toLowerCase().includes(q));document.getElementById("products").innerHTML=list.map(p=>`<article class="product"><div class="emoji">${p.emoji||"🛍️"}</div><h3>${esc(p.name)}</h3><div class="muted">${esc(p.category)}</div><div class="price">$${Number(p.price).toFixed(2)}</div><button onclick="addToCart(${p.id})">Ku dar Cart</button></article>`).join("")||"<p>Alaab lama helin.</p>";}
+function addToCart(id){cart[id]=(cart[id]||0)+1;persist();updateCount();alert("Alaabta Cart-ka waa lagu daray.");}
+function updateCount(){document.getElementById("cartCount").textContent=Object.values(cart).reduce((a,b)=>a+b,0);}
+function renderCart(){let ids=Object.keys(cart);let total=0;let html=ids.map(id=>{let p=products.find(x=>x.id==id);if(!p)return "";let sub=p.price*cart[id];total+=sub;return `<div class="cartline"><span>${esc(p.name)} × ${cart[id]}</span><b>$${sub.toFixed(2)}</b><button class="secondary" onclick="removeItem(${id})">Ka saar</button></div>`}).join("");document.getElementById("cartItems").innerHTML=(html||"Cart-ku waa madhan.")+`<h3>Wadarta: $${total.toFixed(2)}</h3><div class="muted">Delivery: Bilaash</div>`;}
+function removeItem(id){delete cart[id];persist();updateCount();renderCart();}
+function placeOrder(){let name=document.getElementById("customerName").value.trim(),phone=document.getElementById("customerPhone").value.trim(),address=document.getElementById("customerAddress").value.trim();if(!Object.keys(cart).length)return alert("Cart-kaagu waa madhan.");if(!name||!phone||!address)return alert("Fadlan buuxi magaca, telefoonka iyo goobta.");let lines=Object.entries(cart).map(([id,qty])=>{let p=products.find(x=>x.id==id);return p?`${p.name} x${qty}`:""}).filter(Boolean);let total=Object.entries(cart).reduce((s,[id,q])=>{let p=products.find(x=>x.id==id);return s+(p?p.price*q:0)},0);orders.unshift({id:Date.now(),name,phone,address,payment:document.getElementById("payment").value,items:lines,total,date:new Date().toLocaleString()});cart={};persist();updateCount();renderCart();alert("Dalabka demo-ga waa la diiwaangeliyey. Ma jiro email si toos ah loo diray.");showSection("shop");}
+function loginAdmin(){if(document.getElementById("adminUser").value==="saed"&&document.getElementById("adminPass").value==="GolisDemo2026!"){document.getElementById("adminLogin").classList.add("hidden");document.getElementById("adminArea").classList.remove("hidden");renderAdmin();}else alert("Username ama password khaldan.");}
+function logoutAdmin(){document.getElementById("adminArea").classList.add("hidden");document.getElementById("adminLogin").classList.remove("hidden");document.getElementById("adminPass").value="";}
+function saveProduct(){let name=document.getElementById("pName").value.trim(),price=Number(document.getElementById("pPrice").value),category=document.getElementById("pCategory").value,emoji=document.getElementById("pEmoji").value.trim()||"🛍️",id=document.getElementById("editId").value;if(!name||!Number.isFinite(price)||price<0)return alert("Geli magaca iyo qiime sax ah.");if(id){products=products.map(p=>p.id==id?{...p,name,price,category,emoji}:p)}else products.push({id:Date.now(),name,price,category,emoji});persist();clearProductForm();renderAdmin();renderProducts();}
+function editProduct(id){let p=products.find(x=>x.id===id);if(!p)return;document.getElementById("editId").value=p.id;document.getElementById("pName").value=p.name;document.getElementById("pPrice").value=p.price;document.getElementById("pCategory").value=p.category;document.getElementById("pEmoji").value=p.emoji;window.scrollTo({top:document.getElementById("admin").offsetTop,behavior:"smooth"});}
+function deleteProduct(id){if(confirm("Ma hubtaa inaad tirtirayso alaabtan?")){products=products.filter(p=>p.id!==id);delete cart[id];persist();renderAdmin();renderProducts();updateCount();}}
+function clearProductForm(){["editId","pName","pPrice","pEmoji"].forEach(x=>document.getElementById(x).value="");}
+function renderAdmin(){document.getElementById("adminProducts").innerHTML=products.map(p=>`<div class="orderline"><span>${p.emoji} ${esc(p.name)} — $${Number(p.price).toFixed(2)}</span><span><button class="secondary" onclick="editProduct(${p.id})">Edit</button> <button onclick="deleteProduct(${p.id})">Tirtir</button></span></div>`).join("");document.getElementById("orders").innerHTML=orders.map(o=>`<div class="orderline" style="display:block"><b>Dalab #${o.id}</b> — ${esc(o.date)}<p>${esc(o.name)} | ${esc(o.phone)} | ${esc(o.address)}</p><p>${esc(o.items.join(", "))}</p><b>$${o.total.toFixed(2)}</b> · ${esc(o.payment)}</div>`).join("")||"Weli dalab ma jiro.";}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+renderProducts();updateCount();
+</script>
+</body>
+</html>
